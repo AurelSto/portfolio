@@ -1,0 +1,55 @@
+/*
+ * AUREL.OS
+ * Design tokens
+ * Reference: docs/DESIGN-SYSTEM.md
+ */
+
+:root {
+    /* Colors */
+    --color-background: #0a0b08;
+    --color-surface: #171a10;
+    --color-primary: #e8ff32;
+    --color-secondary: #929e35;
+    --color-accent: #ffc857;
+
+    /* Font families */
+    --font-display: "Modern DOS", monospace;
+    --font-body: "IBM Plex Mono", monospace;
+
+    /* Typography */
+    --font-size-title: clamp(2.5rem, 2rem + 3vw, 4rem);
+    --font-size-heading: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+    --font-size-card: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    --font-size-body: 1rem;
+    --font-size-small: 0.875rem;
+    --font-size-status: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+
+    --font-weight-regular: 400;
+    --line-height-body: 1.6;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 0.75rem;
+    --space-lg: 1rem;
+    --space-xl: 1.5rem;
+    --space-2xl: 2rem;
+    --space-3xl: 3rem;
+
+    /* Layout */
+    --screen-max-width: 70rem;
+    --screen-padding: clamp(1.5rem, 5vw, 3.5rem);
+    --grid-gap: var(--space-lg);
+    --card-border-width: 1px;
+    --card-radius: 0;
+
+    /* CRT effects */
+    --crt-glow-blur: 12.17px;
+    --crt-glow-opacity: 0.73;
+    --crt-scanline-opacity: 0.3;
+    --crt-scanline-height: 1px;
+    --crt-scanline-gap: 3px;
+    --crt-screen-radius: clamp(38px, 8vw, 100px);
+    --crt-pixel-size: 2px;
+    --crt-pixel-opacity: 0.65;
+}
