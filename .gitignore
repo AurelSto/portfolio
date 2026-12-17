@@ -2,3 +2,19 @@ _pgbackup/
 _pginfo/
 pinegrow.json
 .DS_Store
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
