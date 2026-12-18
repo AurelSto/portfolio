@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/layout.css">
     <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/artwork.css">
 </head>
 
 <body>
@@ -38,20 +39,32 @@
                 <span class="system-version">AUREL.OS v2.0</span>
             </div>
 
-            <div class="profile-hero">
-                <h1>Aurel Stoicescu</h1>
+            <div class="hero-layout">
 
-                <p class="professional-title">
-                    QA Lead &amp; Test Manager
-                </p>
+                <div class="os-art terminal-art" aria-hidden="true">
+                    <img src="assets/artwork/terminal.webp"
+                         width="512"
+                         height="512"
+                         alt=""
+                         loading="eager">
+                </div>
 
-                <p class="professional-summary">
-                    I work at the intersection of quality engineering,
-                    test management and automation. Beyond my professional
-                    work, I explore self-hosted infrastructure, local AI
-                    and software development through hands-on engineering
-                    projects.
-                </p>
+                <div class="profile-hero">
+                    <h1>Aurel Stoicescu</h1>
+
+                    <p class="professional-title">
+                        QA Lead &amp; Test Manager
+                    </p>
+
+                    <p class="professional-summary">
+                        I work at the intersection of quality engineering,
+                        test management and automation. Beyond my professional
+                        work, I explore self-hosted infrastructure, local AI
+                        and software development through hands-on engineering
+                        projects.
+                    </p>
+                </div>
+
             </div>
 
             <nav class="dashboard-nav" aria-label="Portfolio modules">
@@ -171,7 +184,17 @@
                     <p class="section-subtitle">Infrastructure</p>
                 </header>
 
-                <div class="terminal-panel">
+                <div class="terminal-panel homelab-panel">
+
+                    <div class="os-art homelab-art" aria-hidden="true">
+                        <img src="assets/artwork/homelab.webp"
+                             width="512"
+                             height="512"
+                             alt=""
+                             loading="lazy"
+                             decoding="async">
+                    </div>
+
                     <p>My self-hosted engineering environment for exploring Linux, containerization, networking, security and infrastructure automation.</p>
                 </div>
 
