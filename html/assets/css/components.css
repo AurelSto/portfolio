@@ -1,0 +1,169 @@
+/*
+ * AUREL.OS
+ * Interface components
+ * Reference: docs/DESIGN-SYSTEM.md
+ */
+
+/* System status bar */
+
+.status-bar {
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-secondary);
+}
+
+.status-indicators span {
+    display: block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-primary);
+}
+
+.status-indicators span:nth-child(2) {
+    background-color: var(--color-secondary);
+}
+
+.status-indicators span:nth-child(3) {
+    background-color: var(--color-accent);
+}
+
+.system-version {
+    color: var(--color-secondary);
+    letter-spacing: 0.08em;
+}
+
+/* Profile hero */
+
+.professional-title {
+    letter-spacing: 0.04em;
+}
+
+.professional-summary {
+    color: var(--color-primary);
+}
+
+/* Dashboard cards */
+
+.module-card {
+    position: relative;
+    background-color: var(--color-surface);
+    border: var(--card-border-width) solid var(--color-secondary);
+    border-radius: var(--card-radius);
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+.module-title {
+    color: var(--color-primary);
+}
+
+.module-subtitle {
+    color: var(--color-secondary);
+}
+
+.module-card:hover,
+.module-card:focus-visible {
+    border-color: var(--color-primary);
+}
+
+.module-card:hover .module-title,
+.module-card:focus-visible .module-title {
+    color: var(--color-accent);
+}
+
+.module-card:hover .module-subtitle,
+.module-card:focus-visible .module-subtitle {
+    color: var(--color-primary);
+}
+
+/* Portfolio sections */
+
+.portfolio-section {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-secondary);
+}
+
+.section-subtitle {
+    color: var(--color-secondary);
+}
+
+/* Terminal content panels */
+
+.terminal-panel {
+    padding: var(--space-xl);
+    background-color: var(--color-surface);
+    border-left: 3px solid var(--color-secondary);
+}
+
+/* Dashboard return navigation */
+
+.dashboard-return {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 2.75rem;
+    color: var(--color-secondary);
+    font-size: var(--font-size-small);
+    text-decoration: none;
+}
+
+.dashboard-return::before {
+    content: "<";
+}
+
+.dashboard-return:hover,
+.dashboard-return:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Footer */
+
+.site-footer {
+    border-top: 1px solid var(--color-secondary);
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.footer-meta {
+    color: var(--color-secondary);
+}
+
+.system-name {
+    font-size: var(--font-size-body);
+}
+
+/* CRT preference control */
+
+.crt-toggle {
+    padding: var(--space-sm) var(--space-lg);
+    min-height: 2.75rem;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.crt-toggle:hover,
+.crt-toggle:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Narrow screens */
+
+@media (max-width: 40rem) {
+    .terminal-panel {
+        padding: var(--space-lg);
+    }
+}
