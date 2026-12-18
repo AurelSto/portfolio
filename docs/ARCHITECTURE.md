@@ -1,6 +1,6 @@
 # AUREL.OS | Technical architecture
 
-Version 0.1.1 · 2026-12-17 · PORT-06.7 · Approved architecture
+Version 0.2.0 · 2026-12-18 · PORT-06.7 · Approved architecture
 
 This document describes the target architecture for Portfolio v2.0 at aurels.ro.
 It consolidates the PORT-05 decisions. Planned files and checks may still be absent.
@@ -12,21 +12,40 @@ Visitors read a static portfolio. The browser renders the dashboard and six sect
 from one HTML document. A separate public page carries licensing information.
 The site needs no application server, database, inference service or frontend build.
 
-```text
-Development checkout
-  html/ ──> loopback preview ──> browser and local QA
-  source revision ──> GitHub ──> GitHub-hosted CI
-  approved revision ──> reviewed public files ──> controlled release
+### Deployment targets
 
-Documented production request path
-  visitor ──> Cloudflare ──> Cloudflare Tunnel ──> cloudflared
-          ──> Caddy ──> Nginx ──> read-only static files
-```
+| Environment | Delivery and purpose |
+|---|---|
+| Local preview | Serve `html/` on loopback from the development checkout. |
+| Validation | GitHub-hosted runners check the selected revision without a running homelab. |
+| Public production | Cloudflare Pages serves the approved static release at `aurels.ro` independently of home power and connectivity. |
+| Private homelab | Caddy serves the same static content from a read-only mount for learning and portability. Restrict access to approved private paths. Keep website host ports unpublished. |
 
-The hosting path reflects the existing deployment records. Recheck it before release.
-Retain the read-only content mount and avoid publishing Nginx host ports.
-The origin depends on homelab uptime. Hosted CI must be able to check a revision
-while the origin is offline. A successful CI run cannot establish live availability.
+The documented legacy route uses Cloudflare Tunnel, cloudflared, Caddy and Nginx.
+It requires no inbound website port forwarding. Verify the live route before cutover.
+Cloudflare terminates public TLS and can inspect requests. Pages retains this provider
+dependency. The private deployment provides no automatic failover.
+
+Check Caddy routes, mounts, shared services and tunnel dependencies before retiring
+Nginx. Preserve the old route for an agreed rollback window. Require separate approval
+for DNS, routing, infrastructure changes and retirement. Keep unrelated services intact.
+
+### Delivery policy
+
+- Serve only reviewed static files. Keep provider-specific rules such as Pages
+  `_headers` out of Caddy's public files. Configure equivalent controls per target.
+- Start CSP with a deny-by-default policy. Permit required same-origin scripts,
+  styles, images and fonts. Block framing, plug-ins, base URL changes and form
+  submissions. Check for violations and unexpected browser requests before enforcement.
+- Set `X-Content-Type-Options: nosniff` and a deliberate referrer policy. Review
+  unused device permissions. Check MIME types and response headers at the browser.
+- Verify public HTTPS and rollback certificate coverage before increasing HSTS
+  gradually. Initially omit subdomain coverage and preload.
+- Prefer revalidation for HTML and stable asset URLs. Verify updated assets after a
+  release and rollback. Defer fingerprinting and long immutable cache lifetimes.
+- Use managed Brotli or gzip where available and native Caddy compression privately.
+  Verify negotiated delivery for eligible text. Assess WOFF2 savings, licenses and
+  rendering before replacing fonts. No mandatory frontend build is introduced.
 
 ## 2. Source layout and ownership
 
@@ -121,8 +140,13 @@ when adopted. The browser receives native HTML, CSS, JavaScript and SVG.
 | Accessibility | axe checks plus keyboard, zoom, focus, contrast and motion review | UX-02 |
 | Maintainability | HTML validation, ESLint, Prettier and source review | ARCH-01–04 |
 | Content and assets | Owner review, source attribution and distribution inventory | CNT-01–03 |
-| Performance | Reproducible preview measurements and selective Lighthouse analysis | PERF-01 |
+| Performance | Lighthouse CI budgets and reproducible preview measurements | PERF-01 |
 | Release | Revision, CI evidence, approved public file list, rollback and live smoke evidence | SEC-01, QA-01, CICD-01–02 |
+
+Establish a repeatable default CRT baseline. Record the browser, viewport, runner
+and measurement conditions. Start variable timing metrics as warnings. Agree on
+numeric budgets and blocking criteria before release testing. Compare CRT on and
+off during targeted review. Check provider behaviour separately from local CI.
 
 Run selected deterministic checks against a local preview on a GitHub-hosted runner.
 Keep deployment credentials out of validation jobs. Report the revision, checks run,
@@ -137,11 +161,14 @@ checks alone cannot establish accessibility conformance or content accuracy.
    The deployed entry point must be `index.html` at the web root, never `html/index.html`.
 3. Check every included file against the release inventory. Exclude Git data, editor
    backups, private documentation, tests, tooling and secrets. Include required notices.
-4. Confirm the deployment target and preserve a recoverable previous release. Account
-   for obsolete legacy files and the existing bind mount when choosing the switch method.
+4. Preserve the previous release and routing information. Distinguish the initial
+   domain cutover from later Pages rollbacks. Prevent unapproved public previews
+   and automatic publication from development branches.
 5. Verify rollback in an approved safe scope. Obtain release approval before changing
    production. A push, merge or passing workflow does not authorize deployment.
 6. After deployment, verify HTTPS, the intended revision, navigation and asset delivery.
+   Verify the license URL, genuine 404 responses, headers, cache behaviour and
+   compression. Confirm public delivery has no dependency on the private origin.
    If a check fails, stop, preserve evidence and follow the authorized recovery procedure.
 
 The deployment runbook must define the switch method, stale-file handling, rollback

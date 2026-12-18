@@ -1,7 +1,7 @@
 # AUREL.OS | Portfolio v2.0
 
-Version: 0.2.0  
-Date: 2026-12-17  
+Version: 0.3.0\
+Date: 2026-12-18\
 Status: Approved project brief  
 Initiation task: PORT-01
 
@@ -74,13 +74,15 @@ Never publish confidential employer/customer information, secrets, private topol
 
 Use the existing portfolio repository (`AurelSto/portfolio`) and production domain (`aurels.ro`). Develop the redesign on `feature/aurel-os`. Keep `main` release-ready. Build a single static page with semantic HTML, anchor links, CSS, SVG and optional JavaScript. No frontend build step is required.
 
-Use a separate Git checkout and serve its `html/` directory on loopback for local preview. Only approved public files from that directory belong in the Nginx web root. Keep the existing site in place until an approved release.
+Use a separate Git checkout and serve its `html/` directory on loopback for local preview. Release only reviewed public files from that directory. Keep the existing site in place until an approved cutover.
 
 Use local and cloud AI as complementary development assistants. Establish design tokens and reusable components before generating larger sections. Maintain explicit AI development rules in AGENTS.md. AI must not invent design tokens, requirements, dependencies, evidence or authority to make changes. Review generated code and assets for correctness, security, maintainability and licensing.
 
-Keep development and preview separate from production. Account for intermittent homelab availability. Review hosting and rollback arrangements before deployment. No hosting migration is implied.
+Use Cloudflare Pages for public production so visitors can reach the portfolio while the homelab is offline. Retain a separate private Caddy deployment for learning and portability. Both targets use the same static content. Automatic failover is deferred. Cloudflare terminates public TLS and can process visitor requests.
 
-Apply risk-based QA throughout development. Maintain traceability from requirements to test cases, execution evidence and defects. Use Node.js and npm for QA tooling, Playwright with TypeScript for browser checks and GitHub-hosted Actions runners for CI. Keep these tools out of the production runtime. Portfolio testing is separate from the historical homelab/local-ai/local-ai-dev test consolidation.
+Keep validation separate from publication. Review the [technical architecture](ARCHITECTURE.md) and agree on rollback before changing hosting, DNS or the existing tunnel.
+
+Apply risk-based QA throughout development. Maintain traceability from requirements to test cases, execution evidence and defects. Use Node.js and npm for QA tooling, Playwright with TypeScript for browser checks, axe-core for accessibility checks, Lighthouse CI for performance budgets and GitHub-hosted Actions runners for CI. Keep these tools out of the production runtime. Portfolio testing is separate from the historical homelab/local-ai/local-ai-dev test consolidation.
 
 ## 8. Proposed release acceptance criteria
 
@@ -115,3 +117,4 @@ These criteria are proposals, not test results. Numerical performance thresholds
 
 - 0.1.0 (2026-12-15) – Initial project brief and six-module scope.
 - 0.2.0 (2026-12-17) – Align the brief with the approved visual baseline, development branch, static frontend, QA approach and deployment boundary.
+- 0.3.0 (2026-12-18) – Separate hosted production from private deployment and expand QA coverage.

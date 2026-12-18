@@ -1,14 +1,14 @@
 # AUREL.OS | Requirements specification
 
-Version: 0.2.1  
-Date: 2026-12-17  
+Version: 0.3.0\
+Date: 2026-12-18\
 Status: Approved requirements baseline  
 Task: PORT-03  
 Target release: Portfolio v2.0
 
 ## 1. Scope and basis
 
-PORT-03 consolidated 60 draft entries into 20 approved requirements in v0.2.0. This revision preserves that baseline, including the exclusion of employer logos. See [the project brief](PROJECT.md) for the agreed scope.
+PORT-03 consolidated 60 draft entries into 20 approved requirements in v0.2.0. This revision updates hosting and verification criteria while preserving IDs and priorities, including the exclusion of employer logos. See [the project brief](PROJECT.md) for the agreed scope.
 
 AUREL.OS is a professional portfolio and AI-assisted engineering learning project. It must remain usable without terminal knowledge or gameplay. The existing production website remains unchanged during development.
 
@@ -28,23 +28,23 @@ Must = required for release; Should = desired, with any deferral explicitly agre
 | CNT-01 | Must | Accurate, reviewed professional and technical content | Owner reviews migrated content, career details and project descriptions; no fabricated achievements, ratings, metrics or test results. Relevant existing content is retained or deliberately omitted. Project examples distinguish outcomes from limitations. | Review |
 | CNT-02 | Must | No employer logos or confidential information | Employer names may appear as reviewed text; no employer logos are displayed. No confidential customer/employer information, secrets, private topology or unapproved personal information in public content or graphics. | Review |
 | CNT-03 | Must | Appropriate asset licensing and attribution | Retained and new third-party materials have known provenance and required notices; generated assets receive suitability review. | Review |
-| PERF-01 | Must | Lightweight website with efficient rendering | Optimize images and runtime work, avoid unnecessary dependencies and layout shifts, and verify agreed performance budgets using reproducible preview measurements. Establish numeric thresholds after prototyping and before release testing. | Auto + Review |
-| SEC-01 | Must | Secure deployment without unnecessary exposure | Public output contains only intended files; exclude editor backups, metadata, Git data, private docs and secrets. Review dependencies and generated code for material security issues. Verify HTTPS and intended ingress; retain read-only content mount and no published website host ports unless separately approved. No public AI endpoints or new tracking/external runtime resources without approved need. | Review + Manual |
-| ARCH-01 | Must | Static-hosting-compatible architecture | Release runs on existing Nginx static hosting without requiring an application backend, database or inference service. | Manual |
+| PERF-01 | Must | Lightweight website with efficient rendering | Optimize images and runtime work, avoid unnecessary dependencies and layout shifts, and verify agreed performance budgets using reproducible Lighthouse CI preview measurements. Verify cache revalidation and negotiated compression for eligible responses on the release target. Establish numeric thresholds after prototyping and before release testing. | Auto + Review |
+| SEC-01 | Must | Secure deployment without unnecessary exposure | Public output contains only intended files; exclude editor backups, metadata, Git data, private docs and secrets. Review dependencies and generated code for material security issues. Verify public HTTPS, restrictive CSP, MIME sniffing protection, referrer policy and staged HSTS. Verify private Caddy access restrictions, a read-only content mount and no published website host ports unless separately approved. No public AI endpoints or new tracking/external runtime resources without approved need. | Review + Manual |
+| ARCH-01 | Must | Static-hosting-compatible architecture | The same static content runs on Cloudflare Pages independently of homelab uptime and on private Caddy without requiring an application backend, database or inference service. | Manual |
 | ARCH-02 | Must | Modular components and centralized design tokens | Repeated UI patterns reuse components/styles and documented tokens; content, presentation and decorative effects are independently maintainable. | Review |
 | ARCH-03 | Must | AI development guardrails | AGENTS.md defines approved scope, design tokens, dependency controls, review rules and restrictions against fabricated evidence or unauthorized actions. Local and cloud AI are complementary assistants; generated code is reviewed. | Review |
 | ARCH-04 | Should | Reproducible development setup and documentation | Concise repository instructions describe source layout, prerequisites and preview/build steps; another maintainer can follow them. Mandatory deployment and rollback instructions remain covered by CICD-02. | Review + Manual |
 | QA-01 | Must | Risk-based testing and requirements traceability | All Must requirements map to planned verification. Record actual outcomes, evidence, defects and coverage gaps. Release-blocking defects are resolved; residual risks and deferrals require owner approval. Portfolio test IDs remain separate from historical consolidation. | Review |
 | QA-02 | Must | Automated critical regression checks | Repeatable checks cover dashboard, six destinations, critical navigation and representative responsive behavior. Representative browser/device compatibility is verified; detailed matrix and test methods belong in TEST-PLAN.md. | Auto + Manual |
-| CICD-01 | Must | Version control and automated CI quality checks | Release source and revision are identifiable in the portfolio repository. Selected deterministic checks run in GitHub Actions or approved equivalent and visibly fail on errors, without depending on homelab uptime. | Review + Auto |
-| CICD-02 | Must | Isolated development, controlled deployment and rollback | Development/preview do not write to production webroot. Identify release revision, target and approval before deployment; preserve recoverable previous release and verify practical rollback in an agreed safe scope. Following approved deployment, smoke-check correct version, navigation and HTTPS. | Review + Manual |
+| CICD-01 | Must | Version control and automated CI quality checks | Release source and revision are identifiable in the portfolio repository. Include Lighthouse CI budget reporting alongside Playwright and axe-core. Distinguish advisory results from blocking failures. Selected deterministic checks run in GitHub Actions or approved equivalent and visibly fail on errors, without depending on homelab uptime. | Review + Auto |
+| CICD-02 | Must | Isolated development, controlled deployment and rollback | Development/preview do not write to production webroot. Identify release revision, target and approval before deployment; preserve recoverable previous release and verify practical rollback in an agreed safe scope. Following approved deployment, smoke-check the correct version, navigation, HTTPS, security headers and asset delivery. Confirm the private deployment stays outside public routing. | Review + Manual |
 
 ## 3. Implementation decisions and open details
 
 - [Design system](DESIGN-SYSTEM.md) records the selected fonts, tokens, components and CRT settings.
 - The static frontend uses ordinary HTML anchors for all six modules. Preview the public directory locally. Use Playwright with TypeScript for browser automation and GitHub Actions for CI.
 - FR-02 clarification. The original criterion in the table above predates the architecture decision. Core navigation must work with JavaScript disabled. The check remains unexecuted.
-- TEST-PLAN.md: risk-based coverage, representative browser/device and viewport matrix, evidence format, performance measurement conditions and release gates. Earlier proposals (1 MiB initial transfer, LCP 2.5 seconds, CLS 0.1, 320/390/768/1440 CSS pixels, Chromium/Firefox/WebKit and Android smoke) remain candidates, not approved mandatory thresholds. Confirm or revise after prototyping.
+- TEST-PLAN.md: risk-based coverage, representative browser/device and viewport matrix, evidence format, performance measurement conditions and release gates. Record candidate limits separately from approved thresholds. Baseline the default CRT experience before setting release gates.
 - Backlog: optional boot sequence, terminal commands, Easter eggs, sound (opt-in), additional pixel-art rooms, richer animations and AUREL.OS case study. Not required for v2.0.
 - Exclusions: mandatory gameplay, accounts, live infrastructure telemetry, public AI endpoints, database/CMS and complex 3D runtime. Changes require separate approval.
 
@@ -84,5 +84,6 @@ For review continuity only; v0.1.0 was never approved as a requirements baseline
 
 - 0.2.0 – Approved PORT-03 baseline with 19 Must requirements and one Should requirement (ARCH-04).
 - 0.2.1 – Record the technical decisions and preserve the original requirements table. Production parity, final content and live ingress verification remain open.
+- 0.3.0 – Update PERF-01, SEC-01, ARCH-01 and CICD-01–02 for managed production, private hosting and QA. No deployment or test result is implied.
 
 Reference for accessibility assessment: https://www.w3.org/TR/WCAG22/.
