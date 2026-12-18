@@ -1,0 +1,163 @@
+/*
+ * AUREL.OS
+ * Responsive layout
+ * Reference: docs/DESIGN-SYSTEM.md
+ */
+
+/* Screen container */
+
+.crt-screen {
+    width: 100%;
+    max-width: var(--screen-max-width);
+    margin-inline: auto;
+    padding: var(--screen-padding);
+}
+
+/* Header */
+
+.site-header {
+    display: grid;
+    gap: var(--space-2xl);
+    scroll-margin-top: var(--space-lg);
+}
+
+/* Status bar */
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+
+.status-indicators {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* Profile hero */
+
+.profile-hero {
+    display: grid;
+    gap: var(--space-md);
+    align-content: center;
+}
+
+.professional-summary {
+    margin-top: var(--space-sm);
+}
+
+/* Dashboard navigation */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.module-grid > li {
+    min-width: 0;
+}
+
+.module-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-sm);
+    height: 100%;
+    min-height: 7rem;
+    padding: var(--space-xl);
+}
+
+/* Portfolio content */
+
+#main-content {
+    display: grid;
+    gap: var(--space-3xl);
+    margin-top: var(--space-3xl);
+}
+
+.portfolio-section {
+    display: grid;
+    gap: var(--space-lg);
+    scroll-margin-top: var(--space-xl);
+}
+
+.section-header {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.terminal-panel {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.dashboard-return {
+    justify-self: start;
+}
+
+/* Footer */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    margin-top: var(--space-3xl);
+    padding-block: var(--space-xl);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xl);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+}
+
+/* Narrow screens */
+
+@media (max-width: 40rem) {
+    .site-header {
+        gap: var(--space-xl);
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-card {
+        min-height: 5.5rem;
+        padding: var(--space-lg);
+    }
+
+    #main-content {
+        gap: var(--space-2xl);
+        margin-top: var(--space-2xl);
+    }
+
+    .site-footer {
+        gap: var(--space-lg);
+    }
+
+    .footer-links {
+        gap: var(--space-lg);
+    }
+}
