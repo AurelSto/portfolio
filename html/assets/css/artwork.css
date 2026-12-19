@@ -1,121 +1,60 @@
 /*
  * AUREL.OS
- * Pixel artwork and animation foundation
+ * Desktop terminal artwork
  */
 
-/* Shared artwork container */
-
-.os-art {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    isolation: isolate;
-    pointer-events: none;
-}
-
-.os-art > img,
-.os-art > svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.os-art > svg {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-}
-
-/* Homepage terminal */
+/* Header layout */
 
 .hero-layout {
     display: grid;
-    grid-template-columns: minmax(0, 16.25rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
     gap: var(--space-2xl);
     align-items: center;
-}
-
-.terminal-art {
-    max-width: 16.25rem;
-    justify-self: center;
 }
 
 .profile-hero {
     min-width: 0;
 }
 
-/* Homelab illustration */
+/* Pixel-art desktop computer */
 
-.homelab-panel {
-    grid-template-columns: minmax(0, 13.75rem) minmax(0, 1fr);
-    gap: var(--space-2xl);
-    align-items: center;
+.terminal-art {
+    display: block;
+    width: 100%;
+    max-width: 8rem;
+    height: auto;
+    justify-self: center;
+    color: var(--color-primary);
+    pointer-events: none;
 }
 
-.homelab-art {
-    max-width: 13.75rem;
-    justify-self: center;
+/* Terminal cursor */
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-crt="on"] .terminal-cursor {
+        animation: terminal-blink 1.1s steps(1, end) infinite;
+    }
+}
+
+@keyframes terminal-blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
 }
 
 /* Tablet and mobile */
 
 @media (max-width: 52rem) {
-    .hero-layout,
-    .homelab-panel {
+    .hero-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-lg);
     }
 
     .terminal-art {
-        max-width: 11rem;
+        max-width: 5.5rem;
     }
-
-    .homelab-art {
-        max-width: 10rem;
-    }
-}
-
-/* Decorative activity overlays */
-
-.os-art > svg {
-    fill: #101306;
-}
-
-.os-art .shade { opacity: 0; }
-.os-art .cursor { fill: #16190b; }
-.os-art .power { fill: #281900; }
-@media (prefers-reduced-motion: no-preference) {
-    :root[data-crt="on"] .os-art .cursor {
-        animation: os-cursor 1.1s steps(1, end) infinite;
-    }
-    :root[data-crt="on"] .os-art .power {
-        animation: os-power 3.5s steps(1, end) infinite;
-    }
-    :root[data-crt="on"] .os-art .pc {
-        animation-duration: 4s;
-    }
-    :root[data-crt="on"] .os-art .io {
-        animation: os-io 5.3s steps(1, end) infinite;
-    }
-    :root[data-crt="on"] .os-art .io:nth-of-type(2) { animation-duration: 6.7s; animation-delay: -2.2s; }
-    :root[data-crt="on"] .os-art .io:nth-of-type(3) { animation-duration: 7.1s; animation-delay: -4.8s; }
-    :root[data-crt="on"] .os-art .io:nth-of-type(4) { animation-duration: 6.1s; animation-delay: -1.3s; }
-    :root[data-crt="on"] .os-art .io:nth-of-type(5) { animation-duration: 7.7s; animation-delay: -3.1s; }
-    :root[data-crt="on"] .os-art .io:nth-of-type(6) { animation-duration: 5.9s; animation-delay: -4.3s; }
-    :root[data-crt="on"] .os-art .io:nth-of-type(7) { animation-duration: 8.3s; animation-delay: -5.8s; }
-    :root[data-crt="on"] .os-art .io:nth-of-type(8) { animation-duration: 6.3s; animation-delay: -0.7s; }
-    :root[data-crt="on"] .os-art .io:nth-of-type(9) { animation-duration: 7.3s; animation-delay: -2.6s; }
-}
-@keyframes os-cursor {
-    0%, 100% { opacity: 0; }
-    55% { opacity: 1; }
-}
-@keyframes os-power {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 1; }
-}
-@keyframes os-io {
-    0%, 19%, 32%, 65%, 88%, 100% { opacity: .83; }
-    13%, 26%, 47%, 80% { opacity: 0; }
 }

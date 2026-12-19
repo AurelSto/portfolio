@@ -1,0 +1,159 @@
+/*
+ * AUREL.OS
+ * CRT monitor rendering
+ * Reference: docs/DESIGN-SYSTEM.md
+ */
+
+/* Physical monitor frame */
+
+:root[data-crt="on"] {
+    --crt-bezel-width: clamp(8px, 1.5vw, 22px);
+    scroll-padding-block: calc(var(--crt-bezel-width) + 2rem);
+}
+
+:root[data-crt="on"] .crt-screen::before {
+    content: "";
+    position: fixed;
+    inset: var(--crt-bezel-width);
+    z-index: 20;
+    pointer-events: none;
+
+    border-radius: var(--crt-screen-radius);
+
+    box-shadow:
+        0 0 0 100vmax #050604,
+        inset 0 0 0 1px rgba(146, 158, 53, 0.22),
+        inset 0 0 0 4px rgba(0, 0, 0, 0.45),
+        inset 0 0 18px 6px rgba(0, 0, 0, 0.65),
+        inset 0 0 42px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Clearance for the physical screen edges */
+
+:root[data-crt="on"] .crt-screen {
+    padding-block: max(
+        var(--screen-padding),
+        calc(var(--crt-bezel-width) + 2rem)
+    );
+}
+
+/* Narrow displays */
+
+@media (max-width: 40rem) {
+    :root[data-crt="on"] .crt-screen::before {
+        box-shadow:
+            0 0 0 100vmax #050604,
+            inset 0 0 0 1px rgba(146, 158, 53, 0.20),
+            inset 0 0 0 3px rgba(0, 0, 0, 0.40),
+            inset 0 0 12px 4px rgba(0, 0, 0, 0.55),
+            inset 0 0 24px 6px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Phosphor glow */
+
+:root[data-crt="on"] .crt-screen :is(
+    h1,
+    h2,
+    .module-title,
+    .professional-title
+) {
+    --glow-strength: var(--crt-glow-opacity);
+
+    text-shadow: 0 0 var(--crt-glow-blur)
+        color-mix(
+            in srgb,
+            currentColor calc(var(--glow-strength) * 100%),
+            transparent
+        );
+}
+
+:root[data-crt="on"] .crt-screen .module-title {
+    --glow-strength: 0.55;
+}
+
+:root[data-crt="on"] .crt-screen .professional-title {
+    --glow-strength: 0.35;
+}
+
+/* CRT scanlines */
+
+:root[data-crt="on"] .crt-screen::after {
+    content: "";
+    position: fixed;
+    inset: var(--crt-bezel-width);
+    z-index: 19;
+    pointer-events: none;
+
+    border-radius: var(--crt-screen-radius);
+    opacity: var(--crt-scanline-opacity);
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #000 0,
+        #000 var(--crt-scanline-height),
+        transparent var(--crt-scanline-height),
+        transparent calc(
+            var(--crt-scanline-height) +
+            var(--crt-scanline-gap)
+        )
+    );
+}
+
+/* CRT glass imperfections */
+
+:root[data-crt="on"] .crt-screen::before {
+    background:
+        radial-gradient(
+            ellipse 65% 45% at 18% 8%,
+            rgba(255, 255, 220, 0.025),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 85% 75% at 46% 43%,
+            rgba(232, 255, 50, 0.015),
+            transparent 85%
+        );
+}
+
+/* CRT pixel imperfections */
+
+:root[data-crt="on"] body::after {
+    content: "";
+    position: fixed;
+    inset-block: var(--crt-bezel-width);
+    inset-inline: calc(var(--crt-bezel-width) + 10px);
+    z-index: 21;
+    pointer-events: none;
+
+    --pixel-dark: #000;
+    --pixel-yellow: #aabb27;
+    --pixel-green: #66853a;
+    --pixel-amber: #b28a38;
+
+    opacity: var(--crt-pixel-opacity);
+
+    background-image:
+        linear-gradient(var(--pixel-dark), var(--pixel-dark)),
+        linear-gradient(var(--pixel-yellow), var(--pixel-yellow)),
+        linear-gradient(var(--pixel-dark), var(--pixel-dark)),
+        linear-gradient(var(--pixel-green), var(--pixel-green)),
+        linear-gradient(var(--pixel-amber), var(--pixel-amber)),
+        linear-gradient(var(--pixel-dark), var(--pixel-dark)),
+        linear-gradient(var(--pixel-yellow), var(--pixel-yellow));
+
+    background-position:
+        left 0 top 17%,
+        right 2px top 26%,
+        left 3px top 39%,
+        right 0 top 53%,
+        left 1px top 64%,
+        right 3px top 73%,
+        left 0 top 84%;
+
+    background-size:
+        var(--crt-pixel-size)
+        var(--crt-pixel-size);
+
+    background-repeat: no-repeat;
+}
