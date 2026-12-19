@@ -501,8 +501,59 @@
                     <p class="section-subtitle">Infrastructure</p>
                 </header>
 
-                <div class="terminal-panel">
-                    <p>My self-hosted engineering environment for exploring Linux, containerization, networking, security and infrastructure automation.</p>
+                <div class="terminal-log">
+                    <details class="log-entry">
+                        <summary class="log-summary">
+                            <span class="log-identifier">HOST.01</span>
+                            <span class="module-title">SYSTEM_INFORMATION</span>
+                            <span class="log-description">lord-of-the-pings</span>
+                        </summary>
+                        <div class="terminal-panel">
+                            <p class="log-identifier">HP ProDesk 400 G6 SFF</p>
+                            <p>
+                                Intel Core i5-9500 · 32 GB DDR4 · Ubuntu Linux
+                            </p>
+                            <p>
+                                I use Docker Compose to manage applications for photos,
+                                documents and local AI.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="log-entry">
+                        <summary class="log-summary">
+                            <span class="log-identifier">LOG.01</span>
+                            <span class="module-title">BACKUP_RECOVERY</span>
+                            <span class="log-description">Encrypted backups on removable storage</span>
+                        </summary>
+                        <div class="terminal-panel">
+                            <p>
+                                I use Restic with a removable drive. I verified selected file
+                                restores and service recovery. Full database restoration and
+                                disaster recovery remain open checks.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="log-entry">
+                        <summary class="log-summary">
+                            <span class="log-identifier">LOG.02</span>
+                            <span class="module-title">PUBLIC_ACCESS</span>
+                            <span class="log-description">Serving a website without forwarding ports</span>
+                        </summary>
+                        <div class="terminal-panel">
+                            <p>
+                                I wanted to host my portfolio at home without opening inbound
+                                ports on the router. A Cloudflare Tunnel connects outbound
+                                from the server. Caddy forwards requests to Nginx, which reads
+                                the site files from a read-only mount.
+                            </p>
+                            <p>
+                                Cloudflare terminates TLS. When I switch off the server, this
+                                setup also takes the site offline.
+                            </p>
+                        </div>
+                    </details>
                 </div>
 
                 <a class="dashboard-return" href="#dashboard">
