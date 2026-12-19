@@ -571,8 +571,66 @@
                     <p class="section-subtitle">LLMs &amp; RAG</p>
                 </header>
 
-                <div class="terminal-panel">
-                    <p>Experiments with locally hosted language models, retrieval-augmented generation, inference performance and AI-assisted workflows.</p>
+                <div class="terminal-log">
+                    <details class="log-entry">
+                        <summary class="log-summary">
+                            <span class="log-identifier">EXP.01</span>
+                            <span class="module-title">CONCURRENT_INFERENCE</span>
+                            <span class="log-description">Failed acceptance criteria · 6 of 7 technical targets met</span>
+                        </summary>
+                        <div class="terminal-panel">
+                            <p>
+                                <span class="log-identifier">[ FAILED ]</span> With two models
+                                running on the same six-core CPU, the autocomplete model
+                                generated 10.15 tokens per second against a target of 15. The
+                                coding response was also incomplete.
+                            </p>
+                            <p>
+                                Four identical requests averaged 1.02 seconds each. Each
+                                answer needed only nine tokens, so the replies met the time
+                                limit even at the lower speed. Prompt caching may also have
+                                helped.
+                            </p>
+                            <p>
+                                <a href="https://github.com/AurelSto/local-ai-dev/blob/main/BENCHMARKS.md">Read the benchmark record</a>
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="log-entry">
+                        <summary class="log-summary">
+                            <span class="log-identifier">EXP.02</span>
+                            <span class="module-title">POWER_MANAGEMENT</span>
+                            <span class="log-description">Comparing CPU governors</span>
+                        </summary>
+                        <div class="terminal-panel">
+                            <p>
+                                The 7B model averaged 5.74 tokens per second on powersave and
+                                5.73 on performance in three warm runs per setting. I restored
+                                the original configuration because the performance governor
+                                offered no measurable advantage in these runs.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="log-entry">
+                        <summary class="log-summary">
+                            <span class="log-identifier">EXP.03</span>
+                            <span class="module-title">DOCUMENT_RETRIEVAL</span>
+                            <span class="log-description">How I approach answers from local documents</span>
+                        </summary>
+                        <div class="terminal-panel">
+                            <p>
+                                When I evaluate retrieval-augmented generation, I separate two
+                                questions. Did the search find the relevant passage? Does that
+                                passage actually support the answer?
+                            </p>
+                            <p>
+                                A useful check is to ask a question that the documents leave
+                                unanswered and see whether the model acknowledges the gap.
+                            </p>
+                        </div>
+                    </details>
                 </div>
 
                 <a class="dashboard-return" href="#dashboard">
