@@ -1,7 +1,7 @@
 # AUREL.OS | Licensing
 
-Version: 0.1.1  
-Date: 2026-12-17  
+Version: 0.1.2\
+Date: 2026-12-20\
 Status: Approved policy with release inventory pending  
 Task: PORT-05.1.2
 
@@ -22,10 +22,10 @@ The MIT grant covers original reusable software, not every item in the repositor
 
 - `html/index.html` and `html/license.html` may mix reusable markup with personal content. Apply the distinction above to each section.
 - Review original code under `html/assets/css/`, `html/assets/js/` and `tests/` under the MIT policy. Check third-party material separately.
-- Review `html/assets/artwork/` item by item. Keep font notices under `html/assets/fonts/` with their respective packages.
+- The decorative computer is embedded in `html/index.html` as `svg.terminal-art`. The reusable layout and cursor styles live in `html/assets/css/artwork.css`. Keep font notices beside the fonts under `html/assets/fonts/`.
 - Preserve the legacy `LICENSE.txt` separately from the MIT `LICENSE`.
 
-These paths describe the intended layout. Verify the actual release files before publication.
+This mapping describes the feature branch at `fa4f930`. Check the final release package separately before publication.
 
 Anyone may reuse MIT-covered software, including commercially, subject to the MIT notice requirements. This grant does not authorize use of protected personal content or branding, imply endorsement, or grant trademark rights. It does not restrict lawful uses, public-domain materials or rights independently granted under third-party licenses.
 

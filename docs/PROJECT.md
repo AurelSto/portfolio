@@ -1,7 +1,7 @@
 # AUREL.OS | Portfolio v2.0
 
-Version: 0.3.0\
-Date: 2026-12-18\
+Version: 0.3.1\
+Date: 2026-12-20\
 Status: Approved project brief  
 Initiation task: PORT-01
 
@@ -31,7 +31,7 @@ The site must remain understandable without familiarity with terminal commands o
 
 Use prototype v0.4 and [the design system](DESIGN-SYSTEM.md) as the visual baseline. Preserve its top status bar, profile header with pixel-art computer, six-card navigation grid (two columns by three rows on desktop) and footer links. Adapt the layout for smaller screens.
 
-The visual identity includes fluorescent yellow text, dark green-black surfaces, restrained borders, monochrome outline icons, terminal typography and atmospheric pixel-art engineering rooms. The Homelab Server Room reference takes precedence over the brighter blue Pixel Engineering Lab direction.
+Use fluorescent yellow text, dark green-black surfaces and restrained borders. One pixel-art desktop computer with a blinking cursor introduces the portfolio. Keep navigation cards and module headings text-only.
 
 Approved palette
 
@@ -58,13 +58,13 @@ The prototype establishes visual intent, not exact implementation measurements o
 | 05 / LOCAL_AI | Local LLM, RAG and AI engineering experiments |
 | 06 / DEV_WORKSHOP | Development, automation, CI/CD and selected repositories |
 
-The MVP includes the CRT dashboard, working navigation, readable content for all six modules, responsive layout, GitHub/LinkedIn/contact links where verified, a reusable component and token system, and lightweight decorative CRT effects. Include a representative atmospheric pixel-art server room. Other room assets may be introduced incrementally.
+The MVP includes the CRT dashboard, working navigation, readable content for all six modules, responsive layout, GitHub/LinkedIn/contact links where verified, a reusable component and token system, and lightweight decorative CRT effects. PROFILE remains visible. The other five modules use expandable terminal-log entries.
 
 Navigation must work through ordinary links and keyboard controls. The terminal theme must not require visitors to play a game or enter commands.
 
 ## 6. Future enhancements and exclusions
 
-Candidates after the core experience is stable: additional pixel-art rooms, optional boot sequence, terminal commands as alternative navigation, Easter eggs, sound with explicit opt-in, richer animation and an AUREL.OS development case study.
+Candidates after the core experience is stable: optional boot sequence, terminal commands as alternative navigation, Easter eggs, sound with explicit opt-in, richer animation and an AUREL.OS development case study.
 
 Not part of the initial MVP: mandatory gameplay, user accounts, live infrastructure telemetry, public local-LLM endpoints, a database/CMS, complex 3D rendering or unnecessary runtime dependencies. Reconsider only for a demonstrated requirement.
 
@@ -72,7 +72,7 @@ Never publish confidential employer/customer information, secrets, private topol
 
 ## 7. Engineering approach
 
-Use the existing portfolio repository (`AurelSto/portfolio`) and production domain (`aurels.ro`). Develop the redesign on `feature/aurel-os`. Keep `main` release-ready. Build a single static page with semantic HTML, anchor links, CSS, SVG and optional JavaScript. No frontend build step is required.
+Use the existing portfolio repository (`AurelSto/portfolio`) and production domain (`aurels.ro`). Develop the redesign on `feature/aurel-os`. Keep `main` release-ready. Build a static dashboard and a separate licence page with semantic HTML, anchor links, CSS, SVG and optional JavaScript. No frontend build step is required.
 
 Use a separate Git checkout and serve its `html/` directory on loopback for local preview. Release only reviewed public files from that directory. Keep the existing site in place until an approved cutover.
 
@@ -118,3 +118,4 @@ These criteria are proposals, not test results. Numerical performance thresholds
 - 0.1.0 (2026-12-15) – Initial project brief and six-module scope.
 - 0.2.0 (2026-12-17) – Align the brief with the approved visual baseline, development branch, static frontend, QA approach and deployment boundary.
 - 0.3.0 (2026-12-18) – Separate hosted production from private deployment and expand QA coverage.
+- 0.3.1 (2026-12-20) – Align the project scope with the approved header and text-only modules.

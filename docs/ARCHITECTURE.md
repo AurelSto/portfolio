@@ -1,6 +1,6 @@
 # AUREL.OS | Technical architecture
 
-Version 0.2.0 · 2026-12-18 · PORT-06.7 · Approved architecture
+Version 0.2.1 · 2026-12-20 · PORT-06.7 · Approved architecture
 
 This document describes the target architecture for Portfolio v2.0 at aurels.ro.
 It consolidates the PORT-05 decisions. Planned files and checks may still be absent.
@@ -63,7 +63,7 @@ place during development. Preview and release the redesign from `html/` only.
 | `html/assets/css/crt.css` | Decorative effects, off state and reduced-motion behavior |
 | `html/assets/js/crt.js` | Effects preference and accessible control state |
 | `html/assets/fonts/` | Original font files with bundled notices in their respective directories |
-| `html/assets/artwork/` | Reviewed illustrations and reusable visual assets |
+| `html/assets/css/artwork.css` | Header grid, inline SVG sizing and cursor animation and reduced-motion rules |
 | `tests/e2e/` and `playwright.config.ts` | Browser checks and their execution settings |
 | `package.json` and `package-lock.json` | Development tools, scripts and locked dependency versions |
 | `.github/workflows/ci.yml` and `.github/dependabot.yml` | Hosted checks and dependency update proposals |
@@ -85,6 +85,11 @@ Follow the order and labels in [the design system](DESIGN-SYSTEM.md). Keep the
 two-column desktop grid and allow a single column on narrow screens. Use normal
 document scrolling. Keep interactive controls outside card links.
 
+PROFILE stays visible. The other modules use independent `details` entries with
+visible `summary` controls. They start collapsed and allow several entries to stay
+open. The Hyand link targets `#qa-case-study` on the visible QA.04 summary.
+Readers open the entry themselves. Check this path by keyboard and with scripts off.
+
 Review career details, contact destinations and project examples with the owner.
 Exclude employer logos, confidential data and invented metrics. The status bar
 is decorative. It must never imply that the site monitors live infrastructure.
@@ -97,10 +102,10 @@ and in the shared tokens together after approval. Keep the visual layer independ
 of layout so turning it off leaves text, links and focus indicators in place.
 
 Use CSS for the recessed screen, shadows and static overlays. Keep overlays out
-of the accessibility tree and pointer handling. Avoid continuous animation and
-geometric distortion. Respect reduced motion and preserve readable fallbacks if
-local fonts fail. Use labeled outline icons and meaningful alternatives for
-informative artwork. Keep essential text outside images.
+of the accessibility tree and pointer handling. The only repeating animation is
+the decorative SVG cursor. It blinks in discrete steps every 1.1 seconds only
+with CRT enabled and `prefers-reduced-motion: no-preference`. Otherwise it stays
+steady. Avoid geometric distortion and preserve readable font fallbacks.
 
 **Approved CRT behavior**
 
@@ -113,8 +118,8 @@ informative artwork. Keep essential text outside images.
 - If reading or writing storage fails, keep the toggle functional and retain the
   current choice in memory for the lifetime of the page.
 
-This decision resolves the persistence question in the design system. Prototype
-v0.4 remains the visual reference even though it resets the toggle on reload.
+The controller stores `on` or `off` under `aurel-os.crt` in local storage.
+The dashboard and licence page share that preference when served from the same origin.
 
 ## 5. Development and review
 

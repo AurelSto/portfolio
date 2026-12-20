@@ -1,21 +1,33 @@
-# portfolio
+# AUREL.OS | Aurel Stoicescu
 
-Source code for my personal engineering portfolio at aurels.ro: a static site self-hosted on my home server and exposed through a Cloudflare Tunnel, with no open inbound ports.
+[My portfolio](https://aurels.ro/) covers quality engineering, test management, automation and personal engineering projects. The AUREL.OS redesign is in development on `feature/aurel-os`. The public site may still show the previous version.
 
-## Architecture & Deployment
+## Local preview
 
-Visitor → Cloudflare (TLS) → Cloudflare Tunnel → cloudflared → Caddy → Nginx (static files)
+From the repository root, use Python 3 to serve only the public directory on loopback.
 
+```sh
+python3 -m http.server 8081 --bind 127.0.0.1 --directory html
+```
 
-* **Web Server:** Nginx (`nginx:alpine`) serves this repository's files read-only from /usr/share/nginx/html.
-* **Reverse Proxy & TLS:** CCaddy forwards plain HTTP to Nginx on a private Docker network (web_net). It publishes no host ports; TLS is terminated at Cloudflare.
-* **Ingress:** cloudflared makes an outbound connection to Cloudflare and routes the public hostname to Caddy, so the router has no port forwards.
-* **Infrastructure:** runs on lord-of-the-pings. Compose files and the full topology are in the [homelab repository](https://github.com/AurelSto/homelab)
+Open [the dashboard](http://127.0.0.1:8081/) or [the licence page](http://127.0.0.1:8081/license.html). Stop the preview with Ctrl+C. The site needs no frontend build or package installation.
 
-## Updating the site
+## How it works
 
-Edit the files in html/ on the server (or pull this repository there). Nginx serves them directly, so no rebuild or restart is needed.
+The dashboard links to six sections in [index.html](html/index.html). PROFILE stays visible. The other five use native HTML disclosure controls so readers can compare entries and navigate with JavaScript disabled.
 
-## Credits and license
+[Stylesheets](html/assets/css/) define typography, layout, reusable components and the CRT appearance. Both fonts are bundled locally. [crt.js](html/assets/js/crt.js) controls optional visual effects and remembers the visitor’s preference when browser storage is available.
 
-Based on a free template from HTML5 UP, licensed under Creative Commons Attribution 3.0. See LICENSE.txt. Template assets under assets/ are third-party code and are excluded from language statistics via .gitattributes.
+## Hosting and validation
+
+The previous portfolio used Cloudflare Tunnel, Caddy and Nginx on a home server without inbound website port forwarding. That setup depends on the server being online. Cloudflare terminates public TLS.
+
+The [target architecture](docs/ARCHITECTURE.md) uses Cloudflare Pages for public hosting and private Caddy hosting for the homelab. Only reviewed files from `html/` belong in a release. Publishing, domain cutover and retiring the old route require separate decisions.
+
+Planned GitHub Actions checks include Playwright browser tests, axe accessibility checks and Lighthouse CI performance budgets. The [requirements](docs/REQUIREMENTS.md) define acceptance criteria. Record test outcomes and release approval separately.
+
+## Project records and reuse
+
+See the [project brief](docs/PROJECT.md), [design system](docs/DESIGN-SYSTEM.md) and [contributor guidance](AGENTS.md).
+
+The [MIT licence](LICENSE) covers original reusable software. See [licensing scope](LICENSING.md) and [third-party notices](THIRD-PARTY-NOTICES.md) for personal content, branding, artwork and fonts. The previous Stellar template by HTML5 UP retains its [original notice](LICENSE.txt).

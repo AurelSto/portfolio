@@ -1,13 +1,13 @@
 # AUREL.OS | Third-party notices
 
-Version: 0.1.1  
-Date: 2026-12-17  
+Version: 0.1.2\
+Date: 2026-12-20\
 Status: Selected assets recorded, distribution review pending  
 Task: PORT-05.1.2
 
 ## Selected production assets
 
-Planned distribution paths for the original files and accompanying notices follow. Verify each pair in the release package.
+The feature branch includes the following font and notice pairs. Verify both pairs again in the release package.
 
 - `html/assets/fonts/modern-dos/` holds `ModernDOS8x16.ttf` and `LICENSE.txt`.
 - `html/assets/fonts/ibm-plex-mono/` holds `IBMPlexMono-Regular.ttf` and `OFL.txt`.
@@ -34,7 +34,9 @@ The above is not a complete historical dependency inventory. Existing notices mu
 
 ## New artwork and icons
 
-Prototype v0.4 contains inline SVG icons and conceptual pixel-art illustrations. These are AI-assisted project materials, not verified third-party icon packages. Review provenance, potential similarity to external material and licensing scope before distribution; record any external source identified. Do not assign a third-party license without evidence. Original decorative artwork is reserved where protected and owned; reusable icon code is MIT-covered only to the extent it is original and licensable under the project policy.
+The dashboard uses an AI-assisted inline SVG computer in `html/index.html`. Its cursor is styled in `html/assets/css/artwork.css`. The owner selected the simplified desktop design. Commit `fa4f930` removed the superseded terminal and homelab WebP files. The module cards use text labels.
+
+Review the SVG’s provenance and potential similarity to external material before distribution. Apply the [licensing policy](LICENSING.md) to the artwork and reusable code separately.
 
 ## Release review
 

@@ -1,7 +1,7 @@
 # AUREL.OS | Requirements specification
 
-Version: 0.3.0\
-Date: 2026-12-18\
+Version: 0.3.1\
+Date: 2026-12-20\
 Status: Approved requirements baseline  
 Task: PORT-03  
 Target release: Portfolio v2.0
@@ -19,9 +19,9 @@ Must = required for release; Should = desired, with any deferral explicitly agre
 | ID | Priority | Requirement | Acceptance criteria | Verification |
 |---|---|---|---|---|
 | FR-01 | Must | Functional dashboard and all six portfolio modules | Dashboard links to PROFILE (professional summary and competencies), CAREER.LOG (chronological career milestones), QA_LAB (test management, quality engineering and automation), HOMELAB (sanitized infrastructure and project examples), LOCAL_AI (LLM and RAG experiments), and DEV_WORKSHOP (development, automation, CI/CD and repositories). All destinations contain reviewed content. | Auto + Review |
-| FR-02 | Must | Intuitive navigation and working external links | All six modules are reachable through visible links, with clear return paths and browser back navigation. GitHub, LinkedIn and contact destinations are verified before release; no dummy links, mandatory commands or gameplay. Core content and ordinary navigation work without decorative scripting; JavaScript-disabled navigation remains a proposed implementation acceptance check to confirm in technical design. | Auto + Manual |
+| FR-02 | Must | Intuitive navigation and working external links | All six modules are reachable through visible links, with clear return paths and browser back navigation. GitHub, LinkedIn and contact destinations are verified before release. Exclude dummy links, mandatory commands and gameplay. Verify core content, native disclosures and navigation with JavaScript disabled. | Auto + Manual |
 | UI-01 | Must | Approved CRT dashboard layout, palette and typography | Desktop layout retains the top status bar, computer/profile hero, two-column by three-row navigation grid and footer. Use approved palette: background #0A0B08, surface #171A10, primary #E8FF32, secondary #929E35, accent #FFC857. Terminal typography remains readable; visual comparison with accepted mockup is approved by owner. | Review |
-| UI-02 | Must | Original pixel art and consistent outline icons | Include pixel-art computer and atmospheric Homelab Server Room in the agreed dark retro style, not the brighter blue lab style. Use consistent labeled outline icons and reusable visual patterns across modules. | Review |
+| UI-02 | Must | Pixel-art computer and consistent text navigation | Show the decorative desktop computer in the header. Keep cards and module headings text-only. Use consistent labelled disclosures outside PROFILE. The cursor remains steady with CRT off or reduced motion requested. | Review |
 | UI-03 | Must | Configurable CRT imperfections and effects | Recognizable subtle scanlines, phosphor glow, curvature, noise and simulated stuck/dead pixels. Effects can be reduced or disabled without losing information or functionality; do not obstruct input, impair readability or introduce distracting flicker. | Manual + Review |
 | UX-01 | Must | Responsive desktop and mobile experience | Representative narrow and wide layouts remain readable and navigable without unintended overflow or overlap. Exact viewport/device coverage belongs in TEST-PLAN.md. | Auto + Manual |
 | UX-02 | Must | Accessible content, keyboard navigation and readable contrast | Target applicable WCAG 2.2 AA criteria, including semantic structure, meaningful alternatives, accessible names, keyboard operation, logical visible focus, contrast, zoom/reflow and reduced-motion preference. Assess with proportionate automated and manual checks; do not claim conformance without evidence. | Auto + Manual |
@@ -43,9 +43,9 @@ Must = required for release; Should = desired, with any deferral explicitly agre
 
 - [Design system](DESIGN-SYSTEM.md) records the selected fonts, tokens, components and CRT settings.
 - The static frontend uses ordinary HTML anchors for all six modules. Preview the public directory locally. Use Playwright with TypeScript for browser automation and GitHub Actions for CI.
-- FR-02 clarification. The original criterion in the table above predates the architecture decision. Core navigation must work with JavaScript disabled. The check remains unexecuted.
+- FR-02 verification remains pending. Include dashboard and return links, the Hyand case study link and independent disclosures in the JavaScript-disabled check.
 - TEST-PLAN.md: risk-based coverage, representative browser/device and viewport matrix, evidence format, performance measurement conditions and release gates. Record candidate limits separately from approved thresholds. Baseline the default CRT experience before setting release gates.
-- Backlog: optional boot sequence, terminal commands, Easter eggs, sound (opt-in), additional pixel-art rooms, richer animations and AUREL.OS case study. Not required for v2.0.
+- Backlog: optional boot sequence, terminal commands, Easter eggs, sound (opt-in), richer animations and AUREL.OS case study. Not required for v2.0.
 - Exclusions: mandatory gameplay, accounts, live infrastructure telemetry, public AI endpoints, database/CMS and complex 3D runtime. Changes require separate approval.
 
 ## 4. Release acceptance
@@ -85,5 +85,6 @@ For review continuity only; v0.1.0 was never approved as a requirements baseline
 - 0.2.0 – Approved PORT-03 baseline with 19 Must requirements and one Should requirement (ARCH-04).
 - 0.2.1 – Record the technical decisions and preserve the original requirements table. Production parity, final content and live ingress verification remain open.
 - 0.3.0 – Update PERF-01, SEC-01, ARCH-01 and CICD-01–02 for managed production, private hosting and QA. No deployment or test result is implied.
+- 0.3.1 – Align UI-02 with the approved artwork change and clarify the existing FR-02 verification scope.
 
 Reference for accessibility assessment: https://www.w3.org/TR/WCAG22/.
