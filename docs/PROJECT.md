@@ -1,6 +1,6 @@
 # AUREL.OS | Portfolio v2.0
 
-Version: 0.3.1\
+Version: 0.3.2\
 Date: 2026-12-20\
 Status: Approved project brief  
 Initiation task: PORT-01
@@ -82,7 +82,7 @@ Use Cloudflare Pages for public production so visitors can reach the portfolio w
 
 Keep validation separate from publication. Review the [technical architecture](ARCHITECTURE.md) and agree on rollback before changing hosting, DNS or the existing tunnel.
 
-Apply risk-based QA throughout development. Maintain traceability from requirements to test cases, execution evidence and defects. Use Node.js and npm for QA tooling, Playwright with TypeScript for browser checks, axe-core for accessibility checks, Lighthouse CI for performance budgets and GitHub-hosted Actions runners for CI. Keep these tools out of the production runtime. Portfolio testing is separate from the historical homelab/local-ai/local-ai-dev test consolidation.
+Apply risk-based QA throughout development. Maintain traceability from requirements to test cases, execution evidence and defects. Use Python with pytest and Playwright for browser checks, axe-core for accessibility checks, Lighthouse CI for performance budgets and GitHub-hosted Actions runners for CI. Keep Node.js and npm for supporting QA tools. All QA dependencies stay outside the production runtime. Portfolio testing is separate from the historical homelab/local-ai/local-ai-dev test consolidation.
 
 ## 8. Proposed release acceptance criteria
 
@@ -119,3 +119,4 @@ These criteria are proposals, not test results. Numerical performance thresholds
 - 0.2.0 (2026-12-17) – Align the brief with the approved visual baseline, development branch, static frontend, QA approach and deployment boundary.
 - 0.3.0 (2026-12-18) – Separate hosted production from private deployment and expand QA coverage.
 - 0.3.1 (2026-12-20) – Align the project scope with the approved header and text-only modules.
+- 0.3.2 (2026-12-20) – Select Python for browser automation to reuse skills across the portfolio and homelab projects.

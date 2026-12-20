@@ -1,6 +1,6 @@
 # AUREL.OS | Technical architecture
 
-Version 0.2.1 · 2026-12-20 · PORT-06.7 · Approved architecture
+Version 0.2.2 · 2026-12-20 · PORT-06.7 · Approved architecture
 
 This document describes the target architecture for Portfolio v2.0 at aurels.ro.
 It consolidates the PORT-05 decisions. Planned files and checks may still be absent.
@@ -64,8 +64,8 @@ place during development. Preview and release the redesign from `html/` only.
 | `html/assets/js/crt.js` | Effects preference and accessible control state |
 | `html/assets/fonts/` | Original font files with bundled notices in their respective directories |
 | `html/assets/css/artwork.css` | Header grid, inline SVG sizing and cursor animation and reduced-motion rules |
-| `tests/e2e/` and `playwright.config.ts` | Browser checks and their execution settings |
-| `package.json` and `package-lock.json` | Development tools, scripts and locked dependency versions |
+| `tests/e2e/` | Python browser checks and shared pytest fixtures |
+| `package.json` and `package-lock.json` | Node-based development tools and locked dependencies |
 | `.github/workflows/ci.yml` and `.github/dependabot.yml` | Hosted checks and dependency update proposals |
 | `docs/` and `AGENTS.md` | Engineering decisions, requirements and contributor guidance |
 
@@ -135,12 +135,20 @@ Keep credentials and private infrastructure details outside the repository.
 
 ## 6. QA and continuous integration
 
-Use Node.js LTS and npm for tooling. Introduce tools progressively and lock versions
-when adopted. The browser receives native HTML, CSS, JavaScript and SVG.
+Use Python with pytest and the official [pytest-playwright plugin](https://playwright.dev/python/docs/intro)
+for browser automation. Prefer the synchronous API for these independent journeys.
+Use an isolated virtual environment outside `html/` and keep it out of Git.
+Record the Python version, pinned test dependencies and matching browser setup
+when adopting the tools. Use the same definitions in local and hosted runs.
+
+Keep Node.js LTS and npm for Lighthouse CI, axe-core, ESLint and Prettier.
+Run axe-core in the test browser using a pinned local copy. Keep the scanner
+out of the deployed pages and run the JavaScript-disabled checks separately.
+The production site still serves native HTML, CSS, JavaScript, SVG and fonts.
 
 | Review area | Planned evidence | Requirements |
 |---|---|---|
-| Dashboard and navigation | Playwright with TypeScript, including a JavaScript-disabled path and direct section links | FR-01, FR-02, QA-02 |
+| Dashboard and navigation | Playwright for Python with pytest, including a JavaScript-disabled path and direct section links | FR-01, FR-02, QA-02 |
 | Visual behavior | Compare with v0.4 across representative viewports and both effects states | UI-01–03, UX-01 |
 | Accessibility | axe checks plus keyboard, zoom, focus, contrast and motion review | UX-02 |
 | Maintainability | HTML validation, ESLint, Prettier and source review | ARCH-01–04 |

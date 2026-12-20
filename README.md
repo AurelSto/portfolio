@@ -24,7 +24,7 @@ The previous portfolio used Cloudflare Tunnel, Caddy and Nginx on a home server 
 
 The [target architecture](docs/ARCHITECTURE.md) uses Cloudflare Pages for public hosting and private Caddy hosting for the homelab. Only reviewed files from `html/` belong in a release. Publishing, domain cutover and retiring the old route require separate decisions.
 
-Planned GitHub Actions checks include Playwright browser tests, axe accessibility checks and Lighthouse CI performance budgets. The [requirements](docs/REQUIREMENTS.md) define acceptance criteria. Record test outcomes and release approval separately.
+Planned GitHub Actions checks include Python browser tests using pytest and Playwright, axe accessibility checks and Lighthouse CI performance budgets. See the [test plan](docs/TEST-PLAN.md) for coverage. The [requirements](docs/REQUIREMENTS.md) define acceptance criteria. Record test outcomes and release approval separately.
 
 ## Project records and reuse
 

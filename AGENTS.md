@@ -1,6 +1,6 @@
 # AUREL.OS | Repository instructions
 
-Version 0.1.0 · 2026-12-17 · PORT-06.6 · ARCH-03
+Version 0.1.1 · 2026-12-20 · PORT-06.6 · ARCH-03
 
 These instructions apply throughout the portfolio repository.
 They describe how to work here. The owner authorizes individual changes.
@@ -38,7 +38,9 @@ Continue unrelated work within the approved scope.
 - Use semantic HTML, CSS, native JavaScript and SVG. Keep the primary page static.
 - Link to module sections with anchors. Core content must work with JavaScript disabled.
 - Keep the site deployable without a frontend build, backend, database or AI service.
-- Reserve Node.js, npm and Playwright with TypeScript for development and QA.
+- Write browser checks in Python using pytest and pytest-playwright. Isolate QA
+  dependencies from the system Python and the public site. Reserve Node.js and npm
+  for development tools such as Lighthouse CI, axe-core, ESLint and Prettier.
 - Check which tools and scripts exist before proposing commands.
 - Prefer existing capabilities. For a new dependency, explain the need, simpler options,
   maintenance cost, security implications and license. Obtain approval before adding it.

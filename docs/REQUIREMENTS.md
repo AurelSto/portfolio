@@ -1,6 +1,6 @@
 # AUREL.OS | Requirements specification
 
-Version: 0.3.1\
+Version: 0.3.2\
 Date: 2026-12-20\
 Status: Approved requirements baseline  
 Task: PORT-03  
@@ -42,7 +42,7 @@ Must = required for release; Should = desired, with any deferral explicitly agre
 ## 3. Implementation decisions and open details
 
 - [Design system](DESIGN-SYSTEM.md) records the selected fonts, tokens, components and CRT settings.
-- The static frontend uses ordinary HTML anchors for all six modules. Preview the public directory locally. Use Playwright with TypeScript for browser automation and GitHub Actions for CI.
+- The static frontend uses ordinary HTML anchors for all six modules. Preview the public directory locally. Use Playwright for Python with pytest for browser automation and GitHub Actions for CI.
 - FR-02 verification remains pending. Include dashboard and return links, the Hyand case study link and independent disclosures in the JavaScript-disabled check.
 - TEST-PLAN.md: risk-based coverage, representative browser/device and viewport matrix, evidence format, performance measurement conditions and release gates. Record candidate limits separately from approved thresholds. Baseline the default CRT experience before setting release gates.
 - Backlog: optional boot sequence, terminal commands, Easter eggs, sound (opt-in), richer animations and AUREL.OS case study. Not required for v2.0.
@@ -86,5 +86,6 @@ For review continuity only; v0.1.0 was never approved as a requirements baseline
 - 0.2.1 – Record the technical decisions and preserve the original requirements table. Production parity, final content and live ingress verification remain open.
 - 0.3.0 – Update PERF-01, SEC-01, ARCH-01 and CICD-01–02 for managed production, private hosting and QA. No deployment or test result is implied.
 - 0.3.1 – Align UI-02 with the approved artwork change and clarify the existing FR-02 verification scope.
+- 0.3.2 – Switch browser automation to Python. Requirement IDs, priorities and acceptance criteria remain unchanged.
 
 Reference for accessibility assessment: https://www.w3.org/TR/WCAG22/.

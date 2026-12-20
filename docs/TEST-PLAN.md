@@ -1,10 +1,10 @@
 # AUREL.OS | Portfolio v2.0 test plan
 
-**Version 0.1.0 · 2026-12-20 · Strategy and coverage approved**
+**Version 0.1.1 · 2026-12-20 · Strategy and coverage approved**
 
 Repository `AurelSto/portfolio` · Design basis `feature/aurel-os` at [3112427](https://github.com/AurelSto/portfolio/tree/3112427). Record the actual revision for each execution.
 
-[Requirements 0.3.1](REQUIREMENTS.md) · [Architecture](ARCHITECTURE.md) · [Design system](DESIGN-SYSTEM.md) · [Project brief](PROJECT.md)
+[Requirements 0.3.2](REQUIREMENTS.md) · [Architecture](ARCHITECTURE.md) · [Design system](DESIGN-SYSTEM.md) · [Project brief](PROJECT.md)
 
 ## 1. Scope and evidence
 
@@ -16,11 +16,13 @@ Approval of the plan does not authorize execution, tool installation, publicatio
 
 ## 2. Entry conditions and coverage
 
+Use pytest with Playwright for Python. Record Python, plugin, Playwright and browser versions with the run. Keep accessibility scans separate from the JavaScript-disabled navigation path.
+
 Identify the revision, environment and approved checks. Use a clean loopback preview of the contents of `html/` for local checks. Record any differences from the release candidate. Keep validation outside the production webroot. Use existing tools where available and record missing prerequisites.
 
 | When | Approved coverage | Purpose |
 |---|---|---|
-| Changed frontend | Playwright with TypeScript, Chromium at 1280×800 and 390×844 CSS pixels | PORT-T01 to T04 core paths including JavaScript disabled, plus automated portions of T05 and T06 |
+| Changed frontend | Python with pytest-playwright, Chromium at 1280×800 and 390×844 CSS pixels | PORT-T01 to T04 core paths including JavaScript disabled, plus automated portions of T05 and T06 |
 | Before release | Firefox and WebKit at 1280×800 and 390×844 | Repeat navigation, disclosure, toggle and layout smoke checks on both pages |
 | Layout changes or release | Chromium at 320×568, 768×1024 and just below and above 40, 42 and 52 rem | Check card, summary and hero transitions. Use the actual browser font setting to locate breakpoints. |
 | Manual candidate review | Desktop Edge on Linux and Android Chrome on a physical phone, portrait and landscape | Keyboard, zoom, touch, scroll, screen edges and visual review. Record actual versions and viewport sizes. |
