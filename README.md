@@ -12,6 +12,26 @@ python3 -m http.server 8081 --bind 127.0.0.1 --directory html
 
 Open [the dashboard](http://127.0.0.1:8081/) or [the licence page](http://127.0.0.1:8081/license.html). Stop the preview with Ctrl+C. The site needs no frontend build or package installation.
 
+## Local validation
+
+Create the isolated testing environment and install its dependencies:
+
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements-dev.txt
+    .venv/bin/playwright install chromium
+    .venv/bin/python scripts/setup-axe.py
+
+Run the Chromium regression suite:
+
+    .venv/bin/pytest tests/e2e --browser chromium --output=test-results/playwright
+
+The axe-core setup script verifies the pinned browser script checksum
+against the upstream release. Axe-core and its licence notices remain
+inside the virtual environment, outside the public directory and Git.
+
+Node.js and npm are not required for these browser tests.
+Accessibility scans supplement, rather than replace, manual review.
+
 ## How it works
 
 The dashboard links to six sections in [index.html](html/index.html). PROFILE stays visible. The other five use native HTML disclosure controls so readers can compare entries and navigate with JavaScript disabled.

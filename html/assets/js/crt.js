@@ -9,9 +9,11 @@
 
     const root = document.documentElement;
     const toggle = document.getElementById("crt-toggle");
+    const control = document.getElementById("crt-control");
+    const state = document.getElementById("crt-state");
     const storageKey = "aurel-os.crt";
 
-    if (!toggle) {
+    if (!toggle || !control || !state) {
         return;
     }
 
@@ -43,9 +45,7 @@
             String(enabled)
         );
 
-        toggle.textContent = enabled
-            ? "CRT: ON"
-            : "CRT: OFF";
+        state.textContent = enabled ? "ON" : "OFF";
     }
 
     toggle.addEventListener("click", () => {
@@ -56,5 +56,5 @@
     });
 
     applyPreference(readPreference());
-    toggle.hidden = false;
+    control.hidden = false;
 })();

@@ -237,7 +237,15 @@
 
 /* CRT preference control */
 
+.crt-control:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
 .crt-toggle {
+    text-transform: uppercase;
     padding: var(--space-sm) var(--space-lg);
     min-height: 2.75rem;
     background-color: var(--color-background);

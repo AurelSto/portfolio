@@ -786,14 +786,16 @@
                 </ul>
             </nav>
 
-            <button type="button"
-                    class="crt-toggle"
-                    id="crt-toggle"
-                    aria-label="CRT effects"
-                    aria-pressed="false"
-                    hidden>
-                CRT: OFF
-            </button>
+            <div class="crt-control" id="crt-control" hidden>
+                <button type="button"
+                        class="crt-toggle"
+                        id="crt-toggle"
+                        aria-label="CRT effects"
+                        aria-pressed="false">
+                    CRT effects
+                </button>
+                <span id="crt-state" aria-hidden="true">OFF</span>
+            </div>
 
             <div class="footer-meta">
                 <small>&copy; 2026 Aurel Stoicescu</small>

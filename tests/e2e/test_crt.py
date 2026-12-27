@@ -21,7 +21,9 @@ def expect_crt(page: Page, enabled: bool):
     expect(toggle).to_have_attribute(
         "aria-pressed", str(enabled).lower()
     )
-    expect(toggle).to_have_text("CRT: ON" if enabled else "CRT: OFF")
+    expect(toggle).to_have_text("CRT effects")
+    expect(page.locator("#crt-state")).to_be_visible()
+    expect(page.locator("#crt-state")).to_have_text("ON" if enabled else "OFF")
     expect(page.locator("html")).to_have_attribute(
         "data-crt", "on" if enabled else "off"
     )
