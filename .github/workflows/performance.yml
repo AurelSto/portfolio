@@ -1,0 +1,114 @@
+name: Performance baseline
+
+on:
+  push:
+    branches: [feature/aurel-os]
+    paths:
+      - html/**
+      - lighthouserc.json
+      - .github/workflows/performance.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+
+      - name: Install Lighthouse CI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lhci" --save-exact --ignore-scripts --no-audit --no-fund @lhci/cli@0.16.1
+
+      - name: Collect performance measurements
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          "$CHROME_PATH" --version
+          node --version
+          "$RUNNER_TEMP/lhci/node_modules/.bin/lhci" collect --config=lighthouserc.json
+
+      - name: Summarize performance
+        shell: bash
+        run: |
+          python3 - <<'SUMMARY'
+          import json
+          import os
+          import statistics
+          from pathlib import Path
+
+          reports = sorted(Path(".lighthouseci").glob("lhr-*.json"))
+          assert len(reports) == 6, f"Expected six reports, got {len(reports)}"
+
+          pages = {
+              "http://127.0.0.1:8081/": "Dashboard",
+              "http://127.0.0.1:8081/license.html": "Licence"
+          }
+
+          metrics = {
+              "LCP (ms)": "largest-contentful-paint",
+              "CLS": "cumulative-layout-shift",
+              "TBT (ms)": "total-blocking-time",
+              "Transferred bytes": "total-byte-weight"
+          }
+
+          grouped = {name: [] for name in pages.values()}
+
+          for path in reports:
+              data = json.loads(path.read_text())
+              assert not data.get("runtimeError"), data.get("runtimeError")
+              name = pages[data["requestedUrl"]]
+              grouped[name].append({
+                  label: data["audits"][audit]["numericValue"]
+                  for label, audit in metrics.items()
+              })
+
+          summary = {}
+
+          for name, results in grouped.items():
+              assert len(results) == 3, name
+              summary[name] = {
+                  metric: round(statistics.median(
+                      row[metric] for row in results
+                  ), 3)
+                  for metric in metrics
+              }
+
+          output = Path("lighthouse-summary.json")
+          output.write_text(json.dumps(summary, indent=2))
+          print(json.dumps(summary, indent=2))
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("## Lighthouse performance baseline", file=out)
+              print("| Page | LCP (ms) | CLS | TBT (ms) | Transferred bytes |", file=out)
+              print("|---|---:|---:|---:|---:|", file=out)
+              for name, values in summary.items():
+                  print("| " + name + " | " + " | ".join(
+                      str(v) for v in values.values()
+                  ) + " |", file=out)
+          SUMMARY
+
+      - name: Retain baseline evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lighthouse-baseline
+          path: |
+            .lighthouseci/lhr-*.json
+            lighthouse-summary.json
+            ${{ runner.temp }}/lhci/package-lock.json
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: warn
