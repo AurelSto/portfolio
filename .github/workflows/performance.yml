@@ -6,6 +6,7 @@ on:
     paths:
       - html/**
       - lighthouserc.json
+      - .github/lighthouse/**
       - .github/workflows/performance.yml
   workflow_dispatch:
 
@@ -31,7 +32,9 @@ jobs:
 
       - name: Install Lighthouse CI
         run: |
-          npm install --prefix "$RUNNER_TEMP/lhci" --save-exact --ignore-scripts --no-audit --no-fund @lhci/cli@0.16.1
+          mkdir -p "$RUNNER_TEMP/lhci"
+          cp .github/lighthouse/package*.json "$RUNNER_TEMP/lhci/"
+          npm ci --prefix "$RUNNER_TEMP/lhci" --ignore-scripts --no-audit --no-fund
 
       - name: Collect performance measurements
         run: |
