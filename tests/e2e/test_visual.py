@@ -67,9 +67,33 @@ def test_port_t05_layout(page: Page, site_url: str,
         expected_columns = 2 if page.viewport_size["width"] == 1280 else 1
         assert columns == expected_columns
 
-        disclosure = page.locator("#career details").first
-        disclosure.locator("summary").click()
-        expect(disclosure.locator(".terminal-panel")).to_be_visible()
+        career_entries = page.locator("#career > .terminal-log > details")
+
+        for index in range(3):
+            disclosure = career_entries.nth(index)
+            disclosure.locator("summary").click()
+            panel = disclosure.locator(".terminal-panel")
+            expect(panel).to_be_visible()
+
+            rectangles = panel.evaluate(
+                """node => Array.from(node.children, child => {
+                    const r = child.getBoundingClientRect();
+                    return {left: r.left, top: r.top, bottom: r.bottom};
+                })"""
+            )
+
+            assert all(
+                abs(r["left"] - rectangles[0]["left"]) <= 1
+                for r in rectangles
+            ), f"Career panel {index + 1} is not single-column"
+
+            assert all(
+                current["top"] >= previous["bottom"] - 1
+                for previous, current in zip(rectangles, rectangles[1:])
+            ), f"Career panel {index + 1} has overlapping content"
+
+            if index != 0:
+                disclosure.locator("summary").click()
 
     else:
         page.get_by_text("Read the full MIT License", exact=True).click()
