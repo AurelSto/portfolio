@@ -1,6 +1,6 @@
 # AUREL.OS | Portfolio v2.0 test plan
 
-**Version 0.1.1 · 2026-12-20 · Strategy and coverage approved**
+**Version 0.1.2 · 2026-12-27 · Strategy, coverage and performance budgets approved**
 
 Repository `AurelSto/portfolio` · Design basis `feature/aurel-os` at [3112427](https://github.com/AurelSto/portfolio/tree/3112427). Record the actual revision for each execution.
 
@@ -52,7 +52,7 @@ Each row gives the action and expected result. The linked requirements remain au
 ## 4. Performance and release decisions
 
 - **Baseline first.** Propose three fresh-profile runs per page with CRT on. Record browser and Lighthouse versions, runner, mobile profile, viewport, throttling, cache state, URL and revision. Retain individual results and medians for LCP, CLS, total blocking time and transfer size. Compare CRT off under matched conditions if investigating rendering cost.
-- **Budget status.** No numeric limits approved. Report timings as advisory during baselining. Submit candidate values and tolerances separately, then record owner-approved numbers, metrics and blocking rules before release testing. A missing measurement is a gap.
+- **Approved budgets (2026-12-27).** Both pages: median LCP <= 2000 ms, CLS <= 0.10, TBT <= 200 ms and transfer size <= 300000 bytes. Individual-run exceedances produce warnings. Median exceedances, missing or invalid measurements and scanner failures fail the CI job. Overall Lighthouse scores remain informational. These are laboratory budgets, not production Core Web Vitals measurements.
 - **Before release.** Require evidence for each applicable Must criterion, including manual review. Proposed CI blockers include broken internal paths, inaccessible core navigation, deterministic regression failures and violated approved hard budgets. Resolve blockers and record retests. Obtain owner decisions for residual risks and any ARCH-04 deferral. No unapproved public preview or production change.
 - **At release.** Complete pre-deployment checks and obtain explicit owner approval for the revision and target. Keep live-only checks pending until deployment. Close release validation only after recording the live checks. A successful CI run alone cannot authorize release or establish accessibility conformance.
 

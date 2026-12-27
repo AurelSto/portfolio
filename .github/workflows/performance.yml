@@ -45,6 +45,7 @@ jobs:
         run: |
           python3 - <<'SUMMARY'
           import json
+          import math
           import os
           import statistics
           from pathlib import Path
@@ -98,6 +99,43 @@ jobs:
                   print("| " + name + " | " + " | ".join(
                       str(v) for v in values.values()
                   ) + " |", file=out)
+
+          budgets = {
+              "LCP (ms)": 2000,
+              "CLS": 0.10,
+              "TBT (ms)": 200,
+              "Transferred bytes": 300000
+          }
+
+          failures = []
+
+          for name, results in grouped.items():
+              for metric, limit in budgets.items():
+                  values = [row[metric] for row in results]
+                  assert all(
+                      isinstance(v, (int, float))
+                      and math.isfinite(v) and v >= 0
+                      for v in values
+                  ), f"Invalid measurement: {name} {metric}"
+
+                  for run, value in enumerate(values, 1):
+                      if value > limit:
+                          print(f"::warning::{name} run {run}: "
+                                f"{metric} {value} exceeds {limit}")
+
+                  median = statistics.median(values)
+                  if median > limit:
+                      failures.append(
+                          f"{name}: {metric} median {median} exceeds {limit}"
+                      )
+
+          for failure in failures:
+              print(f"::error::{failure}")
+
+          if failures:
+              raise SystemExit(1)
+
+          print("PASS: All median performance budgets satisfied.")
           SUMMARY
 
       - name: Retain baseline evidence
