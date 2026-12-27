@@ -1,8 +1,8 @@
 # AUREL.OS | Third-party notices
 
-Version: 0.1.2\
-Date: 2026-12-20\
-Status: Selected assets recorded, distribution review pending  
+Version: 0.1.3\
+Date: 2026-12-27\
+Status: Font assets verified; final distribution review pending  
 Task: PORT-05.1.2
 
 ## Selected production assets
@@ -19,7 +19,7 @@ The feature branch includes the following font and notice pairs. Verify both pai
 
 IBM package copyright notice: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
 
-License references: https://creativecommons.org/publicdomain/zero/1.0/ and https://openfontlicense.org/ . The original bundled license texts must accompany the respective font assets; this summary is not a substitute. The package listings and license headers were inspected locally. Final production binaries and upstream release versions remain to be verified. No font conversion or modification is planned for the baseline.
+License references: https://creativecommons.org/publicdomain/zero/1.0/ and https://openfontlicense.org/ . The original bundled license texts must accompany the respective font assets; this summary is not a substitute. The package listings and license headers were inspected locally. On 2026-12-27, both font binaries were verified against the original uploaded archives. Embedded versions: Modern DOS 20190101.02 and IBM Plex Mono 2.3. Both original licence notices match after line-ending normalization. The Modern DOS author describes ROM-font-derived origins; underlying third-party rights have not been independently cleared. No font conversion or modification is planned for the baseline.
 
 ## Historical implementation
 
