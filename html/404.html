@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0A0B08">
+    <title>404 / File Not Found | AUREL.OS</title>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/artwork.css">
+    <link rel="stylesheet" href="/assets/css/crt.css">
+    <script src="/assets/js/crt.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="crt-screen">
+        <header class="site-header">
+            <div class="status-bar">
+                <div class="status-indicators" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="system-version">AUREL.OS v2.0</span>
+            </div>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+            <section class="terminal-panel error-panel">
+                <svg class="terminal-art"
+                     viewBox="0 0 32 32"
+                     width="64"
+                     height="64"
+                     shape-rendering="crispEdges"
+                     focusable="false"
+                     aria-hidden="true">
+
+                    <!-- Monitor -->
+                    <g fill="#778058">
+                        <rect x="6" y="0" width="20" height="20"/>
+                        <rect x="5" y="1" width="22" height="18"/>
+                    </g>
+
+                    <rect x="6" y="1" width="20" height="1" fill="#c9d282"/>
+                    <rect x="7" y="3" width="18" height="13" fill="#41472d"/>
+                    <rect x="8" y="4" width="16" height="11" fill="#11160c"/>
+
+                    <!-- Sad terminal -->
+                    <g fill="currentColor">
+                        <rect x="11" y="6" width="2" height="2"/>
+                        <rect x="19" y="6" width="2" height="2"/>
+                        <rect x="13" y="10" width="6" height="1"/>
+                        <rect x="12" y="11" width="1" height="2"/>
+                        <rect x="19" y="11" width="1" height="2"/>
+                    </g>
+
+                    <!-- Power indicator and monitor base -->
+                    <rect x="22" y="17" width="2" height="1" fill="currentColor"/>
+                    <rect x="10" y="20" width="12" height="1" fill="#41472d"/>
+
+                    <!-- Computer chassis -->
+                    <rect x="1" y="21" width="30" height="7" fill="#778058"/>
+                    <rect x="1" y="21" width="30" height="1" fill="#c9d282"/>
+
+                    <!-- Floppy drive -->
+                    <rect x="19" y="23" width="10" height="3" fill="#41472d"/>
+                    <rect x="20" y="24" width="8" height="1" fill="#11160c"/>
+
+                    <!-- Ventilation -->
+                    <path fill="#41472d"
+                          d="M3 23h1v3H3z M5 23h1v3H5z
+                             M7 23h1v3H7z M9 23h1v3H9z
+                             M11 23h1v3H11z M13 23h1v3H13z"/>
+
+                    <!-- Keyboard -->
+                    <path fill="#778058"
+                          d="M2 29h28v1h1v1h1v1H0v-1h1v-1h1z"/>
+
+                    <path fill="#11160c"
+                          d="M3 30h2v1H3z M6 30h2v1H6z
+                             M9 30h2v1H9z M12 30h2v1H12z
+                             M15 30h2v1H15z M18 30h2v1H18z
+                             M21 30h2v1H21z M24 30h2v1H24z
+                             M27 30h2v1H27z"/>
+                </svg>
+                <h1>404 / FILE_NOT_FOUND</h1>
+                <p>The requested file could not be located.</p>
+                <p class="professional-title">SYSTEM STATUS: OPERATIONAL</p>
+                <a class="dashboard-return" href="/#dashboard"
+                   aria-label="Return to dashboard">Return to dashboard</a>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="crt-control" id="crt-control" hidden>
+                <button type="button" class="crt-toggle" id="crt-toggle"
+                        aria-label="CRT effects" aria-pressed="false">
+                    CRT effects
+                </button>
+                <span id="crt-state" aria-hidden="true">OFF</span>
+            </div>
+            <div class="footer-meta">
+                <small>&copy; 2026 Aurel Stoicescu</small>
+                <span class="system-name">AUREL.OS</span>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

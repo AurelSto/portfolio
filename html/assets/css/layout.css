@@ -161,3 +161,19 @@
         gap: var(--space-lg);
     }
 }
+
+/* Missing page */
+
+.error-panel {
+    justify-items: center;
+    text-align: center;
+    padding-block: var(--space-3xl);
+}
+
+.error-panel .terminal-art {
+    max-width: 4rem;
+}
+
+.error-panel .dashboard-return {
+    justify-self: center;
+}
